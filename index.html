@@ -167,6 +167,62 @@
     .footer-inner { flex-wrap: wrap; }
     .footer-nav { display: flex; flex-wrap: wrap; gap: var(--space-4); }
     :focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+
+    /* Portfolio additions */
+    .visually-hidden {
+      position: absolute !important;
+      height: 1px; width: 1px;
+      overflow: hidden;
+      clip: rect(1px, 1px, 1px, 1px);
+      white-space: nowrap;
+    }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-6);
+    }
+    .filter-chip {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      padding: 0.55rem 0.9rem; border-radius: 999px;
+      border: 1px solid var(--border); background: var(--bg-elevated); color: var(--muted);
+      font-weight: 700; cursor: pointer; user-select: none; transition: box-shadow 0.15s ease, transform 0.15s ease, background 0.15s ease;
+    }
+    .filter-chip:hover { box-shadow: var(--shadow); transform: translateY(-1px); }
+    .filter-row input[type="radio"]:checked + label.filter-chip {
+      background: var(--primary); color: #fff; border-color: transparent; box-shadow: var(--shadow);
+    }
+    .filter-row input[type="radio"]:focus + label.filter-chip { outline: 3px solid rgba(37, 99, 235, 0.35); outline-offset: 3px; }
+
+    .portfolio-grid { display: grid; gap: var(--space-4); grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+    .folio-card { padding: var(--space-5); display: flex; flex-direction: column; gap: var(--space-4); background: var(--bg-elevated); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow); }
+    .folio-card:focus-within { outline: 3px solid rgba(37, 99, 235, 0.22); outline-offset: 2px; }
+    .folio-cover {
+      position: relative; border-radius: 14px; border: 1px solid var(--border); overflow: hidden;
+      aspect-ratio: 16 / 9; background: radial-gradient(120% 120% at 100% 0%, #e9d5ff 0%, #dbeafe 50%, #e2e8f0 100%);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
+    }
+    .folio-card:hover .folio-cover { transform: translateY(-2px); box-shadow: var(--shadow-strong); filter: saturate(1.05); }
+    .badge {
+      position: absolute; top: 0.6rem; left: 0.6rem; z-index: 1;
+      padding: 0.3rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 700;
+      color: #fff; background: rgba(15, 23, 42, 0.72); backdrop-filter: blur(6px);
+      border: 1px solid rgba(255,255,255,0.12);
+    }
+    /* Vary covers for visual interest */
+    .portfolio-grid .folio-card:nth-child(1) .folio-cover { background: linear-gradient(135deg, #dbeafe 0%, #e9d5ff 50%, #fef3c7 100%); }
+    .portfolio-grid .folio-card:nth-child(2) .folio-cover { background: linear-gradient(135deg, #cffafe 0%, #e0e7ff 60%, #e2e8f0 100%); }
+    .portfolio-grid .folio-card:nth-child(3) .folio-cover { background: linear-gradient(135deg, #fde68a 0%, #fbcfe8 60%, #e2e8f0 100%); }
+    .portfolio-grid .folio-card:nth-child(4) .folio-cover { background: linear-gradient(135deg, #bbf7d0 0%, #bae6fd 60%, #e2e8f0 100%); }
+    .portfolio-grid .folio-card:nth-child(5) .folio-cover { background: linear-gradient(135deg, #fecdd3 0%, #fef3c7 60%, #e2e8f0 100%); }
+    .portfolio-grid .folio-card:nth-child(6) .folio-cover { background: linear-gradient(135deg, #c7d2fe 0%, #a7f3d0 60%, #e2e8f0 100%); }
+    .portfolio-grid .folio-card:nth-child(7) .folio-cover { background: linear-gradient(135deg, #a5f3fc 0%, #f5d0fe 60%, #e2e8f0 100%); }
+    .portfolio-grid .folio-card:nth-child(8) .folio-cover { background: linear-gradient(135deg, #ddd6fe 0%, #bfdbfe 60%, #e2e8f0 100%); }
+
+    /* CSS-only filtering using radio inputs */
+    #filter-backend:checked ~ .portfolio-grid .folio-card:not([data-cat~="backend"]) { display: none; }
+    #filter-frontend:checked ~ .portfolio-grid .folio-card:not([data-cat~="frontend"]) { display: none; }
+    #filter-data:checked ~ .portfolio-grid .folio-card:not([data-cat~="data"]) { display: none; }
+    #filter-platform:checked ~ .portfolio-grid .folio-card:not([data-cat~="platform"]) { display: none; }
+    #filter-design:checked ~ .portfolio-grid .folio-card:not([data-cat~="design"]) { display: none; }
+
     @media (max-width: 900px) {
       .hero-grid { grid-template-columns: 1fr; }
       .nav { display: none; }
@@ -200,6 +256,7 @@
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#portfolio">Portfolio</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
@@ -211,6 +268,7 @@
               <a href="#about">About</a>
               <a href="#skills">Skills</a>
               <a href="#projects">Projects</a>
+              <a href="#portfolio">Portfolio</a>
               <a href="#experience">Experience</a>
               <a href="#contact">Contact</a>
             </nav>
@@ -414,6 +472,182 @@
       </div>
     </section>
 
+    <section id="portfolio" aria-labelledby="portfolio-title">
+      <div class="container">
+        <h2 id="portfolio-title">Portfolio</h2>
+        <p class="section-intro">
+          A curated selection of hands-on work across backend platforms, data systems, and product-facing experiences.
+          Use the filters to explore by discipline. All examples are self-contained and optimized for a quick skim.
+        </p>
+
+        <div class="filter-row" role="group" aria-label="Filter portfolio">
+          <input id="filter-all" class="visually-hidden" type="radio" name="folio-filter" checked>
+          <label for="filter-all" class="filter-chip" role="button" aria-pressed="true">All</label>
+
+          <input id="filter-backend" class="visually-hidden" type="radio" name="folio-filter">
+          <label for="filter-backend" class="filter-chip" role="button" aria-pressed="false">Backend</label>
+
+          <input id="filter-frontend" class="visually-hidden" type="radio" name="folio-filter">
+          <label for="filter-frontend" class="filter-chip" role="button" aria-pressed="false">Frontend</label>
+
+          <input id="filter-data" class="visually-hidden" type="radio" name="folio-filter">
+          <label for="filter-data" class="filter-chip" role="button" aria-pressed="false">Data</label>
+
+          <input id="filter-platform" class="visually-hidden" type="radio" name="folio-filter">
+          <label for="filter-platform" class="filter-chip" role="button" aria-pressed="false">Platform</label>
+
+          <input id="filter-design" class="visually-hidden" type="radio" name="folio-filter">
+          <label for="filter-design" class="filter-chip" role="button" aria-pressed="false">Design</label>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="folio-card" data-cat="backend platform">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Backend · Platform</span></div>
+            <div>
+              <h3>Order Processing Platform</h3>
+              <p class="meta">High-throughput payments, idempotent workflows, and observability.</p>
+            </div>
+            <p>Built a resilient order engine with exactly-once semantics, circuit breaking, and automated replay for failed events.</p>
+            <div class="tag-row">
+              <span class="tag">Go</span>
+              <span class="tag">PostgreSQL</span>
+              <span class="tag">Kafka</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Case Study</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+
+          <article class="folio-card" data-cat="frontend data">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Frontend · Data</span></div>
+            <div>
+              <h3>Real-time Analytics Dashboard</h3>
+              <p class="meta">Streaming tiles, sub-second updates, and graceful degradation.</p>
+            </div>
+            <p>Delivered live KPIs with streaming transport, snapshot fallbacks, and adaptive polling under load.</p>
+            <div class="tag-row">
+              <span class="tag">React</span>
+              <span class="tag">TypeScript</span>
+              <span class="tag">WebSockets</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Live Preview</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+
+          <article class="folio-card" data-cat="frontend design">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Frontend · Design</span></div>
+            <div>
+              <h3>Design System Beta</h3>
+              <p class="meta">Token-driven components with a11y-first primitives.</p>
+            </div>
+            <p>Shipped a themed component library with clear usage patterns, docs, and lint rules for consistent UI.</p>
+            <div class="tag-row">
+              <span class="tag">React</span>
+              <span class="tag">Storybook</span>
+              <span class="tag">ARIA</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Docs</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+
+          <article class="folio-card" data-cat="backend platform">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Backend · Platform</span></div>
+            <div>
+              <h3>Event-driven Microservices</h3>
+              <p class="meta">Async patterns, schema evolution, and resilience testing.</p>
+            </div>
+            <p>Introduced CDC pipelines and contract testing to decouple teams and harden deployments.</p>
+            <div class="tag-row">
+              <span class="tag">Go</span>
+              <span class="tag">gRPC</span>
+              <span class="tag">Protobuf</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Architecture</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+
+          <article class="folio-card" data-cat="backend data">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Backend · Data</span></div>
+            <div>
+              <h3>Mobile A/B Testing Service</h3>
+              <p class="meta">Edge config, gradual rollouts, and guardrails.</p>
+            </div>
+            <p>Built a targeting engine with audit trails, rollout safety, and SDKs for rapid adoption.</p>
+            <div class="tag-row">
+              <span class="tag">Node.js</span>
+              <span class="tag">Redis</span>
+              <span class="tag">CDN</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Case Study</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+
+          <article class="folio-card" data-cat="frontend platform design">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Frontend · Platform</span></div>
+            <div>
+              <h3>Developer Portal</h3>
+              <p class="meta">Golden paths, templates, and service quality checks.</p>
+            </div>
+            <p>Rolled out a self-service portal with scaffolding, scorecards, and paved roads for teams.</p>
+            <div class="tag-row">
+              <span class="tag">Next.js</span>
+              <span class="tag">OpenAPI</span>
+              <span class="tag">Backstage-style</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Walkthrough</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+
+          <article class="folio-card" data-cat="backend data">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Backend · Data</span></div>
+            <div>
+              <h3>ETL Orchestrator</h3>
+              <p class="meta">DAG scheduling, retries, and lineage tracking.</p>
+            </div>
+            <p>Implemented robust workflows with idempotent steps, backfills, and cost-aware scheduling.</p>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">Airflow</span>
+              <span class="tag">BigQuery</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Case Study</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+
+          <article class="folio-card" data-cat="frontend design">
+            <div class="folio-cover" aria-hidden="true"><span class="badge">Frontend · Design</span></div>
+            <div>
+              <h3>Accessibility Audit Toolkit</h3>
+              <p class="meta">Automated checks and guided remediation.</p>
+            </div>
+            <p>Created CI gates and checklists to improve a11y scores and reduce regressions across apps.</p>
+            <div class="tag-row">
+              <span class="tag">TypeScript</span>
+              <span class="tag">Playwright</span>
+              <span class="tag">WCAG 2.2</span>
+            </div>
+            <div class="project-links">
+              <a class="project-link" href="#resume-placeholder">Guide</a>
+              <a class="project-link" href="#contact">Discuss</a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <section id="experience">
       <div class="container">
         <h2>Experience</h2>
@@ -485,6 +719,7 @@
           <a href="#about">About</a>
           <a href="#skills">Skills</a>
           <a href="#projects">Projects</a>
+          <a href="#portfolio">Portfolio</a>
           <a href="#experience">Experience</a>
           <a href="#contact">Contact</a>
         </nav>
